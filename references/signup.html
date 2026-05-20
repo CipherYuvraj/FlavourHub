@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlavorHub - Sign Up</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#edeef0",
+                        "on-surface-variant": "#584235",
+                        "inverse-surface": "#2e3132",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed": "#1f1b14",
+                        "secondary-container": "#e7dfd2",
+                        "on-tertiary-fixed-variant": "#3d4756",
+                        "surface-container-low": "#f3f4f6",
+                        "surface": "#f8f9fb",
+                        "outline-variant": "#e0c0af",
+                        "on-primary-fixed-variant": "#753400",
+                        "on-primary-fixed": "#321200",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f8f9fb",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e7e8ea",
+                        "secondary": "#635e54",
+                        "surface-dim": "#d9dadc",
+                        "on-secondary-fixed-variant": "#4b463d",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#ffb68b",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#121c2a",
+                        "tertiary": "#555f6f",
+                        "surface-tint": "#994700",
+                        "on-primary-container": "#5c2800",
+                        "surface-variant": "#e1e2e4",
+                        "on-tertiary-container": "#2e3846",
+                        "on-tertiary": "#ffffff",
+                        "background": "#f8f9fb",
+                        "tertiary-container": "#97a1b3",
+                        "secondary-fixed-dim": "#cdc5b9",
+                        "secondary-fixed": "#eae1d5",
+                        "inverse-on-surface": "#f0f1f3",
+                        "outline": "#8c7263",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#ffdbc8",
+                        "tertiary-fixed": "#d9e3f6",
+                        "primary-fixed-dim": "#ffb68b",
+                        "on-secondary-container": "#676258",
+                        "primary-container": "#ff7a00",
+                        "on-secondary": "#ffffff",
+                        "primary": "#994700",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#bdc7d9",
+                        "surface-container-highest": "#e1e2e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "stack-lg": "48px",
+                        "margin-desktop": "64px",
+                        "stack-md": "24px",
+                        "margin-mobile": "20px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "display-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background min-h-screen w-full font-body-md text-on-surface antialiased overflow-x-hidden">
+<main class="flex min-h-screen w-full flex-col md:flex-row">
+<!-- Left Side: Registration Form -->
+<section class="flex w-full md:w-1/2 flex-col justify-center px-margin-mobile py-stack-lg md:px-margin-desktop bg-surface-container-lowest z-10 relative shadow-[10px_0_30px_rgba(0,0,0,0.02)]">
+<div class="w-full max-w-md mx-auto">
+<!-- Brand Anchor -->
+<div class="mb-stack-lg">
+<h1 class="font-display-xl text-display-xl text-primary tracking-tight mb-unit">FlavorHub</h1>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-unit">Create an account</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Join a community of sophisticated sous-chefs and culinary creators.</p>
+</div>
+<!-- Form Container -->
+<form class="flex flex-col gap-stack-sm">
+<!-- Full Name -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-sm text-label-sm text-on-surface" for="fullName">Full Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50" data-icon="person">person</span>
+<input class="w-full rounded-xl border border-surface-variant bg-surface-container-lowest py-3 pl-12 pr-4 font-body-md text-body-md text-on-surface outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary-fixed focus:ring-opacity-50 placeholder:text-on-surface-variant/40" id="fullName" placeholder="e.g. Julia Child" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-sm text-label-sm text-on-surface" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50" data-icon="mail">mail</span>
+<input class="w-full rounded-xl border border-surface-variant bg-surface-container-lowest py-3 pl-12 pr-4 font-body-md text-body-md text-on-surface outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary-fixed focus:ring-opacity-50 placeholder:text-on-surface-variant/40" id="email" placeholder="you@example.com" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-sm text-label-sm text-on-surface" for="password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50" data-icon="lock">lock</span>
+<input class="w-full rounded-xl border border-surface-variant bg-surface-container-lowest py-3 pl-12 pr-4 font-body-md text-body-md text-on-surface outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary-fixed focus:ring-opacity-50 placeholder:text-on-surface-variant/40" id="password" placeholder="••••••••" type="password"/>
+</div>
+<!-- Password Strength Indicator -->
+<div class="mt-2 flex flex-col gap-1">
+<div class="flex h-1.5 w-full gap-1 overflow-hidden rounded-full bg-surface-variant">
+<div class="w-1/3 bg-primary transition-all duration-300"></div>
+<div class="w-1/3 bg-primary/40 transition-all duration-300"></div>
+<div class="w-1/3 bg-transparent transition-all duration-300"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-right">Fair</span>
+</div>
+</div>
+<!-- Confirm Password -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-sm text-label-sm text-on-surface" for="confirmPassword">Confirm Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50" data-icon="lock_reset">lock_reset</span>
+<input class="w-full rounded-xl border border-surface-variant bg-surface-container-lowest py-3 pl-12 pr-4 font-body-md text-body-md text-on-surface outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary-fixed focus:ring-opacity-50 placeholder:text-on-surface-variant/40" id="confirmPassword" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Terms Checkbox -->
+<div class="mt-unit flex items-start gap-3">
+<div class="flex h-6 items-center">
+<input class="h-5 w-5 rounded border-surface-variant text-primary focus:ring-primary focus:ring-offset-surface-container-lowest transition-colors cursor-pointer" id="terms" type="checkbox"/>
+</div>
+<label class="font-body-md text-body-md text-on-surface-variant text-sm cursor-pointer" for="terms">
+                            I agree to the <a class="text-primary hover:text-primary-container transition-colors font-medium" href="#">Terms &amp; Conditions</a> and <a class="text-primary hover:text-primary-container transition-colors font-medium" href="#">Privacy Policy</a>.
+                        </label>
+</div>
+<!-- Submit Button -->
+<button class="mt-stack-sm w-full rounded-xl bg-gradient-to-r from-primary to-primary-container py-4 font-label-sm text-label-sm text-on-primary shadow-[0_4px_14px_0_rgba(153,71,0,0.25)] transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_6px_20px_0_rgba(153,71,0,0.35)] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="submit">
+                        Create Account
+                    </button>
+</form>
+<!-- Divider -->
+<div class="my-stack-md flex items-center gap-4">
+<div class="h-px flex-1 bg-surface-variant"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Or</span>
+<div class="h-px flex-1 bg-surface-variant"></div>
+</div>
+<!-- Google Signup -->
+<button class="flex w-full items-center justify-center gap-3 rounded-xl border border-surface-variant bg-surface-container-lowest py-3.5 font-label-sm text-label-sm text-on-surface transition-all duration-300 hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-surface-variant focus:ring-offset-2" type="button">
+<svg class="h-5 w-5" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                    Continue with Google
+                </button>
+<!-- Login Link -->
+<p class="mt-stack-lg text-center font-body-md text-body-md text-on-surface-variant">
+                    Already have an account? <a class="font-semibold text-primary hover:text-primary-container hover:underline transition-colors" href="#">Login</a>
+</p>
+</div>
+</section>
+<!-- Right Side: Visual Aesthetic -->
+<section class="hidden md:flex w-1/2 relative overflow-hidden bg-gradient-to-br from-secondary-container via-surface-container to-primary-fixed-dim items-center justify-center p-margin-desktop">
+<!-- Atmospheric Background Elements -->
+<div class="absolute -top-40 -right-40 w-96 h-96 bg-primary/20 rounded-full blur-[100px]"></div>
+<div class="absolute -bottom-40 -left-40 w-96 h-96 bg-outline-variant/30 rounded-full blur-[100px]"></div>
+<div class="relative w-full max-w-lg aspect-[4/5] perspective-1000">
+<!-- Floating Card 1: Sushi Bowl -->
+<div class="absolute top-0 right-0 w-3/4 aspect-[4/5] rounded-[24px] overflow-hidden shadow-[0_20px_50px_rgba(46,49,50,0.15)] transform rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-700 ease-out z-10 border border-surface-container-lowest/50">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A high-end editorial food photography shot of a vibrant poke bowl. The bowl is filled with perfectly cubed fresh tuna, avocado, edamame, and bright orange mango slices over white rice. The lighting is warm and natural, casting soft, diffused shadows typical of the sophisticated warm minimalist aesthetic. The background is a clean, neutral cream surface that allows the vivid colors of the food to pop." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCSuUfwqI6gmXwLmDT4DH3Ixf08s1J5xVeVIHjYHTVsj_RDK5fd6ckOLSaJjj7jl38aFajK_zMSs1L2RN8qqHxvJ899x3SORDcAweCO8l8KGuPN2bey0d-trpMa1y7Ee6OGqcl5CZbL75z0_tQU5EhBU1iYO_fz1nohmIRQecq2yYIqL45jfitS-Bp-MZsBI8HxueTi1pY4soSFsKBUJNOysG_LwumXhkOoXWdYIc9nBz3NKpwL34PXtDHF2wemmxXNzPgO6icY1371')"></div>
+<!-- Glassmorphism Overlay -->
+<div class="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/50 to-transparent flex flex-col justify-end p-stack-md backdrop-blur-sm">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-title-md text-title-md text-on-primary">Tropical Ahi Poke</h3>
+<div class="flex items-center gap-1 bg-surface-container-lowest/20 backdrop-blur-md px-3 py-1 rounded-full text-on-primary border border-surface-container-lowest/10">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+<span class="font-label-sm text-label-sm">4.9</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-primary/80 line-clamp-2 text-sm">Fresh, vibrant, and bursting with citrus notes. A masterclass in balance.</p>
+</div>
+</div>
+<!-- Floating Card 2: Dessert -->
+<div class="absolute bottom-0 left-0 w-2/3 aspect-square rounded-[24px] overflow-hidden shadow-[0_30px_60px_rgba(153,71,0,0.15)] transform -rotate-6 hover:-rotate-2 hover:scale-105 transition-all duration-700 ease-out z-20 border border-surface-container-lowest/50 backdrop-blur-md">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="An elegant, minimalist dessert presentation featuring a slice of rich chocolate tart on a matte slate plate. Beside it lies a perfectly formed quenelle of vanilla bean ice cream and a drizzle of vibrant orange passionfruit coulis. The scene is illuminated by dramatic, soft-directional lighting that highlights the textures of the chocolate and the gloss of the coulis. The overall mood is premium, refined, and distinctly culinary." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAz7d7uDPHD8BVaemgF0iIjM6P6cA0fh9G9OlerYBcXcW1Q0wCJ73EuViJJqFHwiunXUAxA3KkHBgy8_0E156NQYBaptr74JB8XR1YkKWKPr8gQ9Twx_FnAgDuTk68k73QtLgO2ZqnPctCNBZ-FS-QFRkfCCbtYSOtzH16flNB-zAG7RzL-7X-H_X6F7jBI6IDIe3-K_jWsOW8r8gmMtElNZCJ4Ri8G557XTINWCccqjmFbApaoiXr7gir__3S63iwmC4MOsi9dkrFI')"></div>
+<!-- Glassmorphism Overlay -->
+<div class="absolute bottom-0 inset-x-0 bg-surface-container-lowest/80 backdrop-blur-xl p-stack-sm border-t border-surface-container-lowest/50 flex items-center justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface text-base">Dark Cacao Tart</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">by Chef Dubois</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-md hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlavorHub - Recipes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#191c1e",
+                      "inverse-surface": "#2e3132",
+                      "surface-tint": "#994700",
+                      "inverse-on-surface": "#f0f1f3",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#191c1e",
+                      "surface-container-highest": "#e1e2e4",
+                      "primary": "#994700",
+                      "outline": "#8c7263",
+                      "primary-fixed-dim": "#ffb68b",
+                      "outline-variant": "#e0c0af",
+                      "on-secondary-container": "#676258",
+                      "surface-dim": "#d9dadc",
+                      "surface": "#f8f9fb",
+                      "tertiary-fixed": "#d9e3f6",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#121c2a",
+                      "surface-bright": "#f8f9fb",
+                      "on-primary-fixed-variant": "#753400",
+                      "surface-container-high": "#e7e8ea",
+                      "on-primary-fixed": "#321200",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#e7dfd2",
+                      "secondary-fixed": "#eae1d5",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#edeef0",
+                      "tertiary-container": "#97a1b3",
+                      "surface-variant": "#e1e2e4",
+                      "on-primary-container": "#5c2800",
+                      "surface-container-low": "#f3f4f6",
+                      "secondary-fixed-dim": "#cdc5b9",
+                      "error": "#ba1a1a",
+                      "inverse-primary": "#ffb68b",
+                      "primary-container": "#ff7a00",
+                      "on-tertiary-container": "#2e3846",
+                      "tertiary": "#555f6f",
+                      "primary-fixed": "#ffdbc8",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#bdc7d9",
+                      "on-secondary-fixed": "#1f1b14",
+                      "error-container": "#ffdad6",
+                      "background": "#f8f9fb",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed-variant": "#3d4756",
+                      "on-secondary-fixed-variant": "#4b463d",
+                      "secondary": "#635e54",
+                      "on-surface-variant": "#584235"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "margin-mobile": "20px",
+                      "stack-sm": "12px",
+                      "stack-md": "24px",
+                      "margin-desktop": "64px",
+                      "stack-lg": "48px",
+                      "gutter": "24px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "title-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-xl": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "title-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<header class="bg-white/60 dark:bg-black/40 backdrop-blur-[20px] fixed top-0 w-full z-50 backdrop-blur-[20px] border-b border-surface-variant/20 shadow-sm">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto">
+<div class="font-display-xl text-title-md text-primary dark:text-primary-fixed-dim tracking-tight">FlavorHub</div>
+<nav class="hidden md:flex items-center gap-gutter">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300" href="#">Home</a>
+<a class="font-body-md text-body-md text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300" href="#">Recipes</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300" href="#">Categories</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-300" href="#">About</a>
+</nav>
+<div class="flex items-center gap-stack-sm">
+<div class="hidden lg:flex items-center bg-surface-container-low rounded-full px-4 py-2 border border-surface-variant focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/20 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md placeholder:text-on-surface-variant w-48 outline-none" placeholder="Search recipes..." type="text"/>
+</div>
+<button class="font-label-sm text-label-sm text-primary border border-primary px-4 py-2 rounded-full hover:bg-primary/5 transition-colors">Login</button>
+<button class="font-label-sm text-label-sm bg-gradient-to-r from-primary to-primary-container text-on-primary px-4 py-2 rounded-full hover:shadow-[0_4px_12px_rgba(255,122,0,0.3)] transition-all duration-300">Sign Up</button>
+</div>
+</div>
+</header>
+<main class="pt-28 pb-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-stack-md flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Explore Recipes</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Discover over 10,000 carefully curated recipes for every occasion.</p>
+</div>
+<div class="hidden md:flex items-center gap-2 text-on-surface-variant bg-surface-container-low px-4 py-2 rounded-lg">
+<span class="font-label-sm text-label-sm">Sort by:</span>
+<select class="bg-transparent border-none font-body-md text-body-md text-on-surface focus:ring-0 outline-none cursor-pointer p-0">
+<option>Most Popular</option>
+<option>Newest</option>
+<option>Highest Rated</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-gutter">
+<aside class="w-full lg:w-64 flex-shrink-0">
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-surface-variant/30 sticky top-28">
+<div class="flex items-center justify-between mb-stack-sm">
+<h2 class="font-title-md text-title-md text-on-surface">Filters</h2>
+<button class="font-label-sm text-label-sm text-primary hover:underline">Clear all</button>
+</div>
+<div class="space-y-stack-md">
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant mb-3 uppercase tracking-wider">Cuisine Type</h3>
+<div class="space-y-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary h-4 w-4 transition-colors" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Italian</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary h-4 w-4 transition-colors" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Mexican</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary h-4 w-4 transition-colors" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Asian</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary h-4 w-4 transition-colors" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Mediterranean</span>
+</label>
+</div>
+</div>
+<div class="h-px bg-surface-variant/50"></div>
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant mb-3 uppercase tracking-wider">Difficulty</h3>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1 rounded-full border border-outline-variant font-label-sm text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors">Easy</button>
+<button class="px-3 py-1 rounded-full border border-primary bg-primary/10 font-label-sm text-label-sm text-primary transition-colors">Medium</button>
+<button class="px-3 py-1 rounded-full border border-outline-variant font-label-sm text-label-sm text-on-surface hover:border-primary hover:text-primary transition-colors">Hard</button>
+</div>
+</div>
+<div class="h-px bg-surface-variant/50"></div>
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant mb-3 uppercase tracking-wider">Cooking Time</h3>
+<input class="w-full accent-primary" max="120" min="10" type="range" value="45"/>
+<div class="flex justify-between mt-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>10m</span>
+<span>Under 45m</span>
+<span>2h+</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<div class="flex-1">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Recipe Card 1 -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-surface-variant/30 transition-all duration-300">
+<div class="relative h-64 overflow-hidden">
+<img alt="Fresh salad bowl" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A vibrant, fresh healthy salad bowl viewed from a top-down angle, set against a pristine, light marble surface. The salad is composed of crisp mixed greens, bright red cherry tomatoes, sliced cucumbers, and a drizzle of golden vinaigrette. Natural, soft sunlight casts gentle shadows, highlighting the fresh textures. The overall aesthetic is clean, modern, and appetizing, perfectly fitting a light-mode, minimalist culinary editorial style with warm orange accents subtly introduced through scattered spices." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARaCnP3ieqKNRFtgejONbk4lRBVx7urGsshmaN0SRGz-z4Fx60tu55nWMhv082s83WkoMbmC0LLFA2HvlWwZr-YrNrJITb7awHghPZOmR6sBunp8Avx--I1xjhpbyGa_EooZHn1neNVJChhhx3rRWdB9MKuC7i4-8iBWSE9dMvKGGsmnNABz96C34GUlVRWdUxqupwByL4undjR-xEUtDXJGYmR-jbWiKYwWmM9u2q-GjRbv3yCpb-qTSwBsZ0XRYBVHMyfErjIJDl"/>
+<div class="absolute top-3 right-3 bg-white/80 backdrop-blur-md rounded-full px-2 py-1 flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[#F5A623] text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.8</span>
+</div>
+<button class="absolute top-3 left-3 bg-white/80 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center shadow-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 relative bg-surface-container-lowest">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant">Easy</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 15m
+                                </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1 group-hover:text-primary transition-colors">Summer Quinoa Salad</h3>
+</div>
+</div>
+<!-- Recipe Card 2 (Hover State) -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(255,122,0,0.12)] border border-primary/20 transition-all duration-300 scale-[1.02] z-10">
+<div class="relative h-64 overflow-hidden">
+<img alt="Pasta dish" class="w-full h-full object-cover scale-105 transition-transform duration-500" data-alt="A steaming plate of rich, artisanal pasta coated in a creamy, golden sauce, garnished with fresh basil leaves and a dusting of parmesan cheese. The dish is presented on an elegant, matte white ceramic plate, resting on a light, textured linen cloth. Soft, diffuse, high-key lighting illuminates the scene, creating a warm, inviting glow that emphasizes the pasta's texture. The mood is sophisticated yet comforting, aligning with a premium, light-mode culinary photography aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsXLFaI7lFyF-QSMlGqjUkXBx9nwdUt13iOJDHpqLqIbJUmtOWIJNStUjwT4_OdX-glPtgzkHLaU0VbIKuLGzVvQyJ3pD-qqjR4M7Gcj_HqhiH4Dp1BuG3z33SU8pmdt4g6ojC6wBu8WyydN2C1E37YLKK6KpYPgd0AIVtX7aPvVX68tfzQFZ2LDZ0b1eZPkEAfGURG_HEhBxvci2RpXSlGhi-qKp91ZiMjlGD_TXQEpDRsyP88ZWnX8Rml4kWeUWw_rnSJ2I7hPEe"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md rounded-full px-2 py-1 flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[#F5A623] text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.9</span>
+</div>
+<button class="absolute top-3 left-3 bg-white/90 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center shadow-sm text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="p-4 relative bg-surface-container-lowest">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded-md bg-primary/10 font-label-sm text-label-sm text-primary">Medium</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 45m
+                                </span>
+</div>
+<h3 class="font-title-md text-title-md text-primary mb-1 transition-colors">Creamy Truffle Pasta</h3>
+</div>
+</div>
+<!-- Recipe Card 3 -->
+<div class="group relative bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-surface-variant/30 transition-all duration-300">
+<div class="relative h-64 overflow-hidden">
+<img alt="Grilled meat" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Perfectly grilled, tender slices of meat arranged elegantly on a rustic wooden cutting board, accompanied by roasted root vegetables and a side of chimichurri sauce. The lighting is bright and natural, highlighting the succulent juices and char marks on the meat. The background features a clean, light-colored kitchen counter, contributing to a modern, airy culinary atmosphere. The overall style is sophisticated, utilizing warm, minimal aesthetics consistent with high-end food editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8rz2a3tMayMvdzRciEpMc-DkdPU0_jgCq8IhOeEClOnk-qaNYDfm5qqcV9_RmI5z0Wyhi8Fj-5hAiN23EK9HkU853RZcNTqYWA-PzMcshwuUWSS3HRIN07ezO6xrufPtb0yeTJYonmlGlmmTcv5ZAuZ7Ugm17zCwrc3BcSxAp9a3RKQfBSQNmJYGMH_8vR4-TEwyAZfx_hPY2GJ0rVPyIdLkR6Cd1AtCqVoiwD9cHPnNDQleVDCdiKUtDSnS8vsRHaDmz4qtyCI0a"/>
+<div class="absolute top-3 right-3 bg-white/80 backdrop-blur-md rounded-full px-2 py-1 flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[#F5A623] text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface">4.7</span>
+</div>
+<button class="absolute top-3 left-3 bg-white/80 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center shadow-sm text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="p-4 relative bg-surface-container-lowest">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant">Hard</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 1h 20m
+                                </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1 group-hover:text-primary transition-colors">Herb-Crusted Rack of Lamb</h3>
+</div>
+</div>
+</div>
+<div class="mt-stack-lg flex justify-center items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-surface-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-body-md text-body-md shadow-[0_4px_12px_rgba(255,122,0,0.2)]">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-surface-variant text-on-surface hover:border-primary hover:text-primary transition-colors font-body-md text-body-md">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-surface-variant text-on-surface hover:border-primary hover:text-primary transition-colors font-body-md text-body-md">3</button>
+<span class="text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-surface-variant text-on-surface hover:border-primary hover:text-primary transition-colors font-body-md text-body-md">12</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-surface-variant text-on-surface hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-surface-container dark:bg-inverse-surface w-full py-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-display-xl text-title-md text-primary dark:text-primary-fixed-dim mb-4">FlavorHub</div>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">
+                    © 2024 FlavorHub. Crafted for the sophisticated sous-chef.
+                </p>
+</div>
+<div class="col-span-1 md:col-span-3 flex flex-wrap gap-x-8 gap-y-4 md:justify-end items-center">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm outline-none" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm outline-none" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm outline-none" href="#">Help Center</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm outline-none" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</body></html>

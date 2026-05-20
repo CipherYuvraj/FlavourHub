@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlavorHub Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3132",
+                        "on-primary-fixed-variant": "#753400",
+                        "on-surface-variant": "#584235",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container": "#edeef0",
+                        "primary": "#994700",
+                        "tertiary": "#555f6f",
+                        "on-secondary-fixed": "#1f1b14",
+                        "surface-dim": "#d9dadc",
+                        "secondary-fixed-dim": "#cdc5b9",
+                        "surface": "#f8f9fb",
+                        "tertiary-container": "#97a1b3",
+                        "on-primary-fixed": "#321200",
+                        "secondary-container": "#e7dfd2",
+                        "on-tertiary-fixed-variant": "#3d4756",
+                        "secondary": "#635e54",
+                        "surface-tint": "#994700",
+                        "primary-fixed-dim": "#ffb68b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#676258",
+                        "tertiary-fixed": "#d9e3f6",
+                        "primary-fixed": "#ffdbc8",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "background": "#f8f9fb",
+                        "surface-container-high": "#e7e8ea",
+                        "on-tertiary-fixed": "#121c2a",
+                        "surface-container-highest": "#e1e2e4",
+                        "outline-variant": "#e0c0af",
+                        "surface-container-low": "#f3f4f6",
+                        "secondary-fixed": "#eae1d5",
+                        "on-background": "#191c1e",
+                        "inverse-primary": "#ffb68b",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#bdc7d9",
+                        "surface-bright": "#f8f9fb",
+                        "outline": "#8c7263",
+                        "primary-container": "#ff7a00",
+                        "surface-variant": "#e1e2e4",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#5c2800",
+                        "on-tertiary-container": "#2e3846",
+                        "on-secondary-fixed-variant": "#4b463d",
+                        "inverse-on-surface": "#f0f1f3",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "stack-md": "24px",
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "stack-sm": "12px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .atmospheric-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+        }
+        .glowing-shadow {
+            box-shadow: 0 10px 15px -3px rgba(153, 71, 0, 0.1), 0 4px 6px -2px rgba(153, 71, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden min-h-screen flex">
+<!-- TopNavBar (Mobile Only) -->
+<nav class="md:hidden flex justify-between items-center h-20 px-margin-mobile w-full fixed top-0 z-50 bg-white/60 backdrop-blur-[20px] border-b border-surface-variant/20 shadow-sm">
+<div class="font-display-xl text-title-md text-primary tracking-tight">FlavorHub</div>
+<button class="text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+</nav>
+<!-- Sidebar (Desktop) -->
+<aside class="hidden md:flex flex-col w-[280px] fixed h-screen top-0 left-0 bg-surface-container-lowest border-r border-surface-variant/20 pt-8 pb-8 px-6 atmospheric-shadow z-40">
+<div class="font-display-xl text-headline-lg text-primary tracking-tight mb-stack-lg">FlavorHub</div>
+<nav class="flex-1 flex flex-col gap-2">
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-container text-on-primary-container font-bold glowing-shadow group" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Inactive States -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">restaurant</span>
+<span>My Recipes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">favorite</span>
+<span>Favorites</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">star</span>
+<span>Reviews</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-surface-variant/20 pt-6">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">settings</span>
+<span>Settings</span>
+</a>
+<!-- User Mini Profile in Nav -->
+<div class="flex items-center gap-3 mt-4 px-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container overflow-hidden">
+<img alt="Chef avatar profile picture" class="w-full h-full object-cover" data-alt="A close up, high quality studio portrait of a sophisticated chef in a pristine white uniform. Soft, natural lighting highlights their warm expression. The background is a blurred, high-end commercial kitchen, perfectly matching a warm, minimalist SaaS aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3XUUft9QY89OaR3scFDWTwnl7NKqILp3ocqnSckJNgi1hmW4gOfs957fKwSuGXwsllQ5KxNV0G2wHk3ClAx20TsjeGa_anGg-8IdSI_3G6UWcmqyWlcs_gbDfFTCYd2-Dkjqj3S6qV8Gdw4X1Oy8K72wa3ZNmcnIuxfoBxkyHSTBu5x21nLOzfwdkG62vSvm7TM-afJj2Vj0sBAzpNgKb2kZM3t6PtiO0WoQlcgQAmpS4Na5bktqcU-wHiiJLCxdBHUDa0h1EzeZ_"/>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold text-sm">Elena Rostova</p>
+<p class="font-label-sm text-on-surface-variant">Master Chef</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-[280px] pt-[100px] md:pt-8 px-margin-mobile md:px-margin-desktop pb-stack-lg max-w-container-max mx-auto w-full">
+<!-- Header -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-stack-md gap-4">
+<div>
+<h1 class="font-display-xl text-headline-lg-mobile md:text-headline-lg text-on-surface">Welcome back, Elena!</h1>
+<p class="font-body-md text-on-surface-variant mt-1">Here's what's happening in your kitchen today.</p>
+</div>
+<button class="bg-primary hover:bg-surface-tint text-on-primary px-6 py-3 rounded-lg font-label-sm uppercase tracking-wider transition-all duration-500 glowing-shadow flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Recipe
+            </button>
+</header>
+<!-- Analytics Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-lg">
+<!-- Card 1 -->
+<div class="glass-panel atmospheric-shadow rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-container/20 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<h3 class="font-label-sm text-on-surface-variant uppercase">Total Recipes</h3>
+</div>
+<p class="font-display-xl text-[36px] text-on-surface leading-none">24</p>
+<p class="font-label-sm text-primary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +3 this week
+                </p>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel atmospheric-shadow rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-container/20 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<h3 class="font-label-sm text-on-surface-variant uppercase">Total Likes</h3>
+</div>
+<p class="font-display-xl text-[36px] text-on-surface leading-none">1.2k</p>
+<p class="font-label-sm text-primary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +15% this month
+                </p>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel atmospheric-shadow rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-container/20 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">star</span>
+</div>
+<h3 class="font-label-sm text-on-surface-variant uppercase">Average Rating</h3>
+</div>
+<p class="font-display-xl text-[36px] text-on-surface leading-none">4.8</p>
+<p class="font-label-sm text-on-surface-variant mt-2 flex items-center gap-1">
+                    Across 50+ reviews
+                </p>
+</div>
+<!-- Card 4 -->
+<div class="glass-panel atmospheric-shadow rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-container/20 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">chat_bubble</span>
+</div>
+<h3 class="font-label-sm text-on-surface-variant uppercase">Reviews</h3>
+</div>
+<p class="font-display-xl text-[36px] text-on-surface leading-none">86</p>
+<p class="font-label-sm text-primary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12 new today
+                </p>
+</div>
+</section>
+<!-- Complex Layout Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Left Column: Tables & Grids (Spans 2 columns on lg) -->
+<div class="lg:col-span-2 flex flex-col gap-stack-md">
+<!-- My Recipes Table Section -->
+<section class="bg-surface-container-lowest rounded-xl atmospheric-shadow border border-surface-variant/20 p-6">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-title-md text-title-md text-on-surface">Recent Recipes</h2>
+<button class="text-primary font-label-sm uppercase hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-variant/40">
+<th class="py-3 px-4 font-label-sm text-on-surface-variant uppercase tracking-wider">Recipe</th>
+<th class="py-3 px-4 font-label-sm text-on-surface-variant uppercase tracking-wider">Category</th>
+<th class="py-3 px-4 font-label-sm text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="py-3 px-4 font-label-sm text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-surface-variant/20 hover:bg-surface/50 transition-colors">
+<td class="py-4 px-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-surface-container shrink-0">
+<img alt="Healthy salad bowl" class="w-full h-full object-cover" data-alt="A vibrant, top-down shot of a healthy salad bowl with fresh greens, avocado, and perfectly styled ingredients. Shot in bright, natural studio lighting on a pristine white marble surface, matching a premium, clean editorial food aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArdxm15sMrngXw7Qv9ZUSAVTJ5n3WCKzH8uSYVlpasus2lTzejoBKB1HL4zxJeDcrXXBUe84-9qGEW2k4CDjNQHUYWMA5jWUmFOQeJkku25_QM_bXp2qiqNHAlctWsI-zUijsEgutBxsL7Ul63kmtc4tdXi4JGCHl0Km0nBdb8Y1GzKbr6_vDZFRYnBB1K85PGwowaMzDHBHSZz4ZxNdzjBWpx6Q6oWTduSWShd323IsqmkvclUNW6XDZRrlA4DS9ErNbvw_SKryFJ"/>
+</div>
+<span class="font-body-md font-medium text-on-surface">Quinoa Power Bowl</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant text-sm">Healthy</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-container/20 text-on-primary-fixed-variant border border-primary-container/30">Published</span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+<tr class="border-b border-surface-variant/20 hover:bg-surface/50 transition-colors">
+<td class="py-4 px-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-surface-container shrink-0">
+<img alt="Artisan pizza" class="w-full h-full object-cover" data-alt="A close-up of a rustic artisan pizza with perfectly blistered crust, fresh basil, and melted mozzarella. Warm, directional lighting creates deep, soft shadows, emphasizing the texture of the crust against a clean, light wood background. High-end food photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKPxMJCO5WFLvcMM9bs53j63uh43_5iOJmiB7cw5FuehLZCEL8pSnEnSttmGSpe0l9pVWa7eqV28EUs_4-AlRv9DccdpOW215Q__PLzKcvywyorElM2M_e5w62dI1F7Q23K6VkhSySQ95KxdJV75jEUv-fAFMKaW0AvMTbn5z8Y5JPv2551PcOs7qBdDNtQzV0EbVVfepdWBYqGn6lrT-1AxXjEoVKQuDQrLE9aDcoKcsR_qIz3mPwaU8gt1ggFSr8mEafckbzOakb"/>
+</div>
+<span class="font-body-md font-medium text-on-surface">Rustic Margherita Pizza</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant text-sm">Dinner</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant border border-surface-variant">Draft</span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface/50 transition-colors">
+<td class="py-4 px-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-surface-container shrink-0">
+<img alt="Avocado toast" class="w-full h-full object-cover" data-alt="A minimalist overhead shot of gourmet avocado toast garnished with microgreens and chili flakes on artisanal bread. Served on a matte white ceramic plate atop a soft cream-colored linen cloth. Bright, diffuse lighting for a fresh, sophisticated SaaS UI look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrvJTvTyZ_wBh6fkIxlvLsohdyniiCfF_OZCwjYzg9EehYgVUnel2W0WLI6HpsvVGLNQxxuUzn4knB8nn6tplXiUffgRTS-CZShRtucsA5CQpJ_ogIvFZtdPWJzr4go63-C5pzkMlrkYr0l-8-nLzX3hHGlWX2Ek6QptDdp-tjFh4gXRGlC_T6sTWq29ta6wIjVNIKO06DUVFgNwSiZ-UDD8QWzs9Z6uPA4Du3lY6uzNW1IsSn04vkcZpgKTt4aKnfDK96pxjfFwYa"/>
+</div>
+<span class="font-body-md font-medium text-on-surface">Spicy Avocado Toast</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant text-sm">Breakfast</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-container/20 text-on-primary-fixed-variant border border-primary-container/30">Published</span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Saved Recipes Grid (Bento Style) -->
+<section>
+<h2 class="font-title-md text-title-md text-on-surface mb-4">Inspiration Board</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<!-- Bento Item 1 -->
+<div class="group relative rounded-xl overflow-hidden aspect-square atmospheric-shadow">
+<img alt="Pasta dish" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A beautifully plated bowl of fresh pasta with a rich tomato ragu, garnished with grated parmesan. The image uses shallow depth of field, with soft, warm background elements out of focus. The composition is elegant and minimalist, perfectly suited for a premium culinary platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM_35n6OeCkwXm6eLiKZQoH0qpVpjpfuSp6j0FXlRV-shmPzGZQGBDQLG8KHMZFcPnjAEYssb3_FmFlNExy-2I_1BrW5T9RJkaNFM58q-_0s0amUyRPOyG8UCRYmgvT2rz9F8jxxC6RXEBG8hnee-_iPKI8eYhKm-cdR8mXn69gF3rbGKaa5XrDGEyb71y-EW8XR8tCUjN9637DqfIydCxooajQZ0rvrav1XGBQfABt08Do1QKYJELJIU759qYhLahC552gTLLn4p0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-4">
+<h3 class="text-white font-title-md text-sm truncate">Tuscan Ragu</h3>
+<div class="flex items-center gap-1 text-primary-fixed-dim mt-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-xs">4.9</span>
+</div>
+</div>
+</div>
+<!-- Bento Item 2 -->
+<div class="group relative rounded-xl overflow-hidden aspect-square atmospheric-shadow">
+<img alt="Dessert tart" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A delicate, sophisticated fruit tart with a glossy finish, sitting on a minimalist slate board. The lighting is moody yet soft, creating gentle highlights on the fruit glazes. The overall aesthetic feels like high-end editorial dessert photography, rich in texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDktC0aqW_xdUpGxa6lmZRzwye7U5W0zPrN8VqX28mYFV8PGmq38tvmVFALO2MqWlnYHD6UExMJ-owKitmVqYGddseznzJBS3JDcK51DUwDJYF8xjeOqFoQgFnyUtAKyAGiB15J09oo5NFx0TGyYvBhXispbAVtmO8LXdn2aM4CUz1WAnHFU_gZTHYX-GLhz3MlrP14cVvfoiaTfqxN2wsjsox1i5Ek75F2JJJDaQFtvwUKyQkORKsp8ICnbLmsxf6RqCPnHlUlMf5M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-4">
+<h3 class="text-white font-title-md text-sm truncate">Summer Berry Tart</h3>
+<div class="flex items-center gap-1 text-primary-fixed-dim mt-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-xs">4.7</span>
+</div>
+</div>
+</div>
+<!-- Bento Item 3 (Spans 2 cols on small screens, 1 on md) -->
+<div class="col-span-2 md:col-span-1 group relative rounded-xl overflow-hidden aspect-[2/1] md:aspect-square atmospheric-shadow bg-primary-container/10 flex flex-col items-center justify-center p-6 text-center border border-primary/20 hover:bg-primary-container/20 transition-colors">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-primary mb-3 shadow-sm">
+<span class="material-symbols-outlined">explore</span>
+</div>
+<h3 class="font-title-md text-on-surface text-sm">Discover More</h3>
+<p class="font-label-sm text-on-surface-variant mt-1">Browse 10k+ recipes</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Timeline & Activity -->
+<div class="lg:col-span-1">
+<section class="bg-surface-container-lowest rounded-xl atmospheric-shadow border border-surface-variant/20 p-6 h-full">
+<h2 class="font-title-md text-title-md text-on-surface mb-6">Recent Activity</h2>
+<div class="relative border-l border-surface-variant/40 ml-3 space-y-8">
+<!-- Timeline Item 1 -->
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-white"></div>
+<p class="font-label-sm text-on-surface-variant mb-1">Just now</p>
+<p class="font-body-md text-on-surface"><strong>Sarah M.</strong> reviewed your <a class="text-primary hover:underline" href="#">Avocado Toast</a> recipe.</p>
+<div class="mt-2 bg-surface p-3 rounded-lg border border-surface-variant/20 text-sm text-on-surface-variant italic">
+                                "Absolutely delicious! The chili flakes add the perfect kick."
+                            </div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-surface-variant ring-4 ring-white"></div>
+<p class="font-label-sm text-on-surface-variant mb-1">2 hours ago</p>
+<p class="font-body-md text-on-surface">You published a new recipe: <a class="text-primary hover:underline" href="#">Quinoa Power Bowl</a>.</p>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-surface-variant ring-4 ring-white"></div>
+<p class="font-label-sm text-on-surface-variant mb-1">Yesterday</p>
+<p class="font-body-md text-on-surface">Your <a class="text-primary hover:underline" href="#">Rustic Margherita Pizza</a> reached 500 saves!</p>
+</div>
+<!-- Timeline Item 4 -->
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-surface-variant ring-4 ring-white"></div>
+<p class="font-label-sm text-on-surface-variant mb-1">Oct 12, 2024</p>
+<p class="font-body-md text-on-surface">You saved <a class="text-primary hover:underline" href="#">Summer Berry Tart</a> to your Inspiration Board.</p>
+</div>
+</div>
+<button class="w-full mt-8 py-3 rounded-lg border border-surface-variant text-on-surface-variant font-label-sm uppercase tracking-wider hover:bg-surface-variant/20 transition-colors">
+                        View All Activity
+                    </button>
+</section>
+</div>
+</div>
+</main>
+</body></html>
