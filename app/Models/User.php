@@ -27,6 +27,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'bio',
         'role',
         'is_banned',
+        'email_otp',
+        'email_otp_expires_at',
     ];
 
     protected $hidden = [
@@ -37,10 +39,51 @@ class User extends Authenticatable implements MustVerifyEmail
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password'          => 'hashed',
-            'is_banned'         => 'boolean',
+            'email_verified_at'     => 'datetime',
+            'password'              => 'hashed',
+            'is_banned'             => 'boolean',
+            'email_otp_expires_at'  => 'datetime',
         ];
+    }
+
+    // ─── OTP Helpers ───────────────────────────────────────────────
+
+    /**
+     * Generate a 6-digit OTP, save it to the database with a 10-minute expiry.
+     * Returns the plain OTP so it can be sent in the email.
+     */
+    public function generateOtp(): string
+    {
+        // Cryptographically random 6-digit code (zero-padded)
+        $otp = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+
+        $this->update([
+            'email_otp'            => $otp,
+            'email_otp_expires_at' => now()->addMinutes(10),
+        ]);
+
+        return $otp;
+    }
+
+    /**
+     * Check if the given OTP is valid (matches + not expired).
+     */
+    public function isValidOtp(string $otp): bool
+    {
+        return $this->email_otp === $otp
+            && $this->email_otp_expires_at
+            && now()->lessThanOrEqualTo($this->email_otp_expires_at);
+    }
+
+    /**
+     * Clear OTP after successful verification (one-time use).
+     */
+    public function clearOtp(): void
+    {
+        $this->update([
+            'email_otp'            => null,
+            'email_otp_expires_at' => null,
+        ]);
     }
 
     // ─── Role Helpers ─────────────────────────────────────────────
@@ -93,7 +136,9 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function sendEmailVerificationNotification(): void
     {
-        $this->notify(new VerifyEmailNotification());
+        // Generate fresh OTP and pass it to the notification
+        $otp = $this->generateOtp();
+        $this->notify(new VerifyEmailNotification($otp));
     }
 
     /**
